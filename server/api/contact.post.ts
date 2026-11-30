@@ -67,6 +67,12 @@ export default defineEventHandler(async (event) => {
     return detail ? { ok, message, detail } : { ok, message }
   }
 
+  // Robot repéré : on fait semblant d'accepter (pour qu'il ne cherche pas à contourner) et on n'envoie rien.
+  const robot = (raison: string) => {
+    console.info(`[contact] robot écarté (${raison})`)
+    return repondre(true, msg().merci, 200)
+  }
+
   // Un navigateur envoie toujours son Origin sur un POST : on refuse les envois depuis un autre site.
   const origine = getHeader(event, 'origin')
   if (origine && !memeHote(origine, getRequestURL(event).host)) {
@@ -82,8 +88,22 @@ export default defineEventHandler(async (event) => {
   }
   anglais = String(form.get('langue') || '') === 'en'
 
-  // Champ piège invisible : un robot le remplit, un humain jamais. On fait semblant d'accepter.
-  if (String(form.get('site_web') || '').trim()) return repondre(true, msg().merci, 200)
+  // Champ piège invisible : un robot le remplit, un humain jamais.
+  if (String(form.get('site_web') || '').trim()) return robot('champ piège rempli')
+
+  // Un navigateur envoie toujours un en-tête Origin avec un POST : son absence trahit un robot.
+  if (!origine) return robot('pas d’en-tête Origin')
+
+  // « verif » : temps passé sur la page, en ms, ajouté par le JavaScript du formulaire au moment de l'envoi.
+  const duree = Number(form.get('verif'))
+  if (!Number.isFinite(duree) || duree < 3000) {
+    // Envoi par le JavaScript en moins de 3 s : trop rapide pour un humain.
+    if (enJson) return robot(`verif = ${form.get('verif')}`)
+    // Formulaire posté sans notre JavaScript : un robot, ou une personne dont le JavaScript n'a pas chargé.
+    // Pas de faux « merci » : on la renvoie au formulaire, où le message <noscript> donne l'adresse e-mail.
+    console.info('[contact] envoi sans JavaScript refusé')
+    return repondre(false, msg().echec, 422)
+  }
 
   const v = {} as Record<Cle, string>
   for (const [cle, libelle, max, obligatoire] of CHAMPS) {

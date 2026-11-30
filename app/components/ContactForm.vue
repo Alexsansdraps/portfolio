@@ -3,7 +3,8 @@ import { business } from '~/data/site'
 
 /**
  * Formulaire de contact → POST /api/contact (e-mail via Cloudflare Email Routing).
- * Fonctionne sans JavaScript (redirection vers /contact/merci) ; avec JS, envoi sans recharger la page.
+ * Envoi sans recharger la page. Sans JavaScript, le formulaire ne part plus (anti-robots, voir le champ « verif ») :
+ * un message dans <noscript> donne l'adresse e-mail à la place.
  * Le champ caché « langue » fait répondre l'API dans la langue de la page (et le signale dans l'e-mail).
  */
 /** projet : envoyé tel quel dans le sujet de l'e-mail, sans champ visible (facultatif) */
@@ -13,7 +14,14 @@ const { tr, chemin, langue } = useLangue()
 const etat = ref<'idle' | 'envoi' | 'ok' | 'erreur'>('idle')
 const erreur = ref('')
 const route = useRoute()
+// Anti-robots : heure d'affichage du formulaire. À l'envoi, on transmet le temps passé sur la page (champ « verif ») ;
+// un robot qui poste le formulaire sans ouvrir la page ne l'a pas, et un humain met plus de 3 s à le remplir.
+let ouverture = 0
+// Message pour les navigateurs sans JavaScript. En v-html : avec JavaScript, le contenu d'un <noscript> n'est que du texte,
+// et Vue signalerait une différence à l'hydratation s'il y trouvait des balises à comparer.
+const sansJs = computed(() => `<p class="cf-nojs">${tr('Ce formulaire a besoin de JavaScript. Vous pouvez m’écrire directement à', 'This form needs JavaScript. You can write to me directly at')} <a href="mailto:${business.email}">${business.email}</a>.</p>`)
 onMounted(() => {
+  ouverture = performance.now()
   // retour d'un envoi sans JavaScript qui a échoué
   if (route.query.erreur) { etat.value = 'erreur'; erreur.value = tr('L’envoi n’a pas abouti.', 'Your message could not be sent.') }
 })
@@ -22,9 +30,11 @@ async function envoyer(e: Event) {
   const form = e.currentTarget as HTMLFormElement
   etat.value = 'envoi'
   try {
+    const donnees = new FormData(form)
+    donnees.set('verif', String(Math.round(performance.now() - ouverture)))
     const res = await fetch('/api/contact', {
       method: 'POST',
-      body: new FormData(form),
+      body: donnees,
       headers: { Accept: 'application/json' },
     })
     const data = await res.json().catch(() => ({})) as { ok?: boolean, message?: string }
@@ -87,6 +97,8 @@ async function envoyer(e: Event) {
         <input id="cf-site" name="site_web" type="text" tabindex="-1" autocomplete="off">
       </div>
 
+      <noscript v-html="sansJs" />
+
       <p v-if="etat === 'erreur'" class="cf-err" role="alert">
         {{ erreur }} {{ tr('Vous pouvez réessayer, ou m’écrire directement à', 'You can try again, or write to me directly at') }}
         <a :href="`mailto:${business.email}`">{{ business.email }}</a>.
@@ -124,10 +136,10 @@ input:focus, textarea:focus { outline: none; border-color: var(--color-wine); ba
 
 .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 
-.cf-err {
+.cf-err, .cf-form :deep(.cf-nojs) {
   padding: 14px 16px; border-radius: 12px; background: #fdecec; color: #8a1c1c; font-size: 15px; line-height: 1.5;
 }
-.cf-err a { color: inherit; font-weight: 650; }
+.cf-err a, .cf-form :deep(.cf-nojs a) { color: inherit; font-weight: 650; }
 .cf-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; }
 .cf-foot .btn:disabled { opacity: .6; cursor: progress; }
 .cf-note { flex: 1; min-width: 220px; font-size: 13px; line-height: 1.5; color: var(--color-mute); }
