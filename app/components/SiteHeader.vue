@@ -80,8 +80,8 @@ onMounted(() => {
 .bar {
   position: sticky; top: 0; z-index: 30;
   background: color-mix(in srgb, var(--color-paper) 86%, transparent);
-  backdrop-filter: blur(14px) saturate(1.2);
   -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  backdrop-filter: blur(14px) saturate(1.2);
   border-bottom: 1px solid transparent;
   transition: border-color .25s;
 }

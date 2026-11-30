@@ -1,6 +1,4 @@
 <script setup lang="ts">
-import { business } from '~/data/site'
-
 const route = useRoute()
 const { tr, chemin } = useLangue()
 const c = useContenu()
@@ -57,11 +55,10 @@ useJsonLd([
       <h1 class="cs-h1 rise d1">{{ p.name }}</h1>
       <p class="cs-hook rise d2">{{ p.hook }}</p>
       <p class="cs-place rise d2">{{ [p.sector, p.place].filter(Boolean).join(' · ') }}</p>
-      <div class="cs-ctas rise d3">
-        <a v-if="p.url" :href="p.url" class="btn" target="_blank" rel="noopener">
+      <div v-if="p.url" class="cs-ctas rise d3">
+        <a :href="p.url" class="btn" target="_blank" rel="noopener">
           {{ tr('Visiter', 'Visit') }} {{ p.domain }} <span aria-hidden="true">↗</span>
         </a>
-        <a :href="business.booking" class="btn" :class="{ 'btn-ghost': p.url }" target="_blank" rel="noopener">{{ tr('Un projet similaire ? Parlons-en', 'A similar project? Let’s talk') }}</a>
       </div>
     </section>
 
@@ -122,7 +119,7 @@ useJsonLd([
       </NuxtLink>
     </section>
 
-    <CtaBand :title="tr('Un projet comme celui-ci ?', 'A project like this one?')" />
+    <CtaBand />
   </main>
 </template>
 
