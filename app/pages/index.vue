@@ -28,7 +28,7 @@ const formules = computed(() => [
   {
     t: tr('Juste une partie', 'Just one part'),
     d: tr('Un site, une refonte, le référencement ou vos réseaux sociaux : je prends ce qui vous manque, et vous gardez le reste.', 'A website, a redesign, search rankings or your social media: I take on what you’re missing, and you keep the rest.'),
-    lien: tr('Voir les services et les tarifs', 'See services and prices'),
+    lien: tr('Voir tout ce que je fais', 'See everything I do'),
     to: chemin('/services'),
   },
   {
@@ -168,12 +168,15 @@ const formules = computed(() => [
           <h3>{{ s.title }}</h3>
           <p>{{ s.short }}</p>
           <span class="svc-foot">
-            <span class="svc-price">{{ s.price }}</span>
             <span class="svc-more">{{ tr('Voir le détail', 'See details') }} <span class="arr" aria-hidden="true">→</span></span>
           </span>
         </NuxtLink>
       </div>
-      <p class="svc-after" data-reveal><strong>{{ c.maintenance.title }}</strong> {{ c.maintenance.text }} {{ c.maintenance.price }}</p>
+      <p class="svc-after" data-reveal>
+        <strong>{{ tr('Votre idée n’est pas dans la liste ?', 'Your idea isn’t on the list?') }}</strong>
+        {{ tr('Parlez-m’en quand même : chaque projet est différent, et on trouve ensemble ce qu’il vous faut.', 'Tell me about it anyway: every project is different, and we work out together what you need.') }}
+        <a :href="business.booking" target="_blank" rel="noopener">{{ tr('On en discute', 'Let’s talk') }}&nbsp;↗</a>
+      </p>
     </section>
 
 
@@ -285,7 +288,6 @@ const formules = computed(() => [
   align-self: stretch; margin-top: 6px; padding-top: 14px; border-top: 1px solid var(--color-line);
   display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 16px;
 }
-.svc-price { font-weight: 720; font-stretch: 106%; font-size: 15.5px; color: var(--color-ink); }
 .svc-more { font-weight: 650; font-size: 15px; color: var(--color-wine); }
 .svc-more .arr { display: inline-block; transition: transform .2s; }
 .svc:hover .svc-more .arr { transform: translateX(4px); }
@@ -295,6 +297,7 @@ const formules = computed(() => [
   background: var(--color-blush); color: var(--color-ink); font-size: 16px; line-height: 1.6;
 }
 .svc-after strong { color: var(--color-wine-deep); margin-right: 4px; }
+.svc-after a { margin-left: 4px; font-weight: 650; color: var(--color-wine); white-space: nowrap; }
 
 
 /* ---------- zone ---------- */

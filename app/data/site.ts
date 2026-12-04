@@ -27,14 +27,7 @@ export const business = {
   },
 }
 
-/** Une ligne de tarif de la page Services. Grille validée par Alexandra (base 280 € HT / jour, après la baisse de 30 % du 12/11/2026). */
-export interface Price {
-  label: string
-  value: string
-}
-
-/** Sous chaque grille de prix. */
-export const priceNote = 'Prix hors taxes. Le devis fixe le prix exact, selon votre projet. Paiement possible en plusieurs fois.'
+/* Aucun prix sur le site depuis le 04/12/2026 : chaque projet est différent, on en discute au premier rendez-vous. */
 
 export interface Service {
   id: string
@@ -46,12 +39,6 @@ export interface Service {
   /** paragraphe de la page Services */
   long: string
   includes: string[]
-  /** prix résumé, sur les cartes de l'accueil */
-  price: string
-  /** prix plancher en € HT, pour les données structurées */
-  minPrice?: number
-  /** détail des prix, page Services */
-  prices: Price[]
   /** réalisation qui l'illustre */
   project?: string
   /* ---- page dédiée /services/{id} (référencement : une page par recherche visée) ---- */
@@ -83,16 +70,10 @@ export const services: Service[] = [
       'Référencement naturel : être trouvé sur Google par les clients de votre secteur',
       'Mise en ligne, nom de domaine et adresse e-mail professionnelle',
     ],
-    price: 'À partir de 690 € HT',
-    minPrice: 690,
-    prices: [
-      { label: 'Site d’une page', value: 'à partir de 690 €' },
-      { label: 'Site de 5 à 7 pages', value: 'à partir de 1 390 €' },
-    ],
     project: 'la-chance-animation',
     h1: ['Je crée', 'votre site vitrine.'],
-    seoTitle: 'Création de site vitrine à Mulhouse, dès 690 € HT',
-    seoDescription: 'Un site vitrine sur mesure pour présenter votre activité et recevoir des demandes : design unique, adapté au téléphone, pensé pour Google. Dès 690 € HT.',
+    seoTitle: 'Création de site vitrine à Mulhouse | Freelance web',
+    seoDescription: 'Un site vitrine sur mesure pour présenter votre activité et recevoir des demandes : design unique, adapté au téléphone, pensé pour Google. Freelance à Mulhouse.',
     linkText: 'Le site vitrine en détail',
     forWho: [
       'Vous n’avez pas encore de site, ou seulement une page Facebook.',
@@ -102,7 +83,7 @@ export const services: Service[] = [
     faq: [
       {
         q: 'Quelle différence entre un site d’une page et un site de 5 à 7 pages ?',
-        a: 'Le site d’une page met l’essentiel au même endroit, avec votre activité, vos services, vos coordonnées et un formulaire. Pour démarrer, c’est souvent suffisant, et ça commence à 690 € HT. Avec 5 à 7 pages (à partir de 1 390 € HT), chaque service a sa propre page, et vous avez plus de chances d’apparaître sur Google pour chacun.',
+        a: 'Le site d’une page met l’essentiel au même endroit, avec votre activité, vos services, vos coordonnées et un formulaire. Pour démarrer, c’est souvent suffisant. Avec 5 à 7 pages, chaque service a sa propre page, et vous avez plus de chances d’apparaître sur Google pour chacun. On choisit ensemble ce qui vous convient.',
       },
       {
         q: 'Vous occupez-vous du nom de domaine et de l’adresse e-mail ?',
@@ -126,14 +107,10 @@ export const services: Service[] = [
       'Suivi des commandes, livraisons, factures et promotions',
       'Un espace d’administration simple pour tout gérer',
     ],
-    price: 'Sur devis',
-    prices: [
-      { label: 'Boutique en ligne sur mesure', value: 'sur devis' },
-    ],
     project: 'memoryline',
     h1: ['Je crée', 'votre boutique en ligne.'],
     seoTitle: 'Création de boutique en ligne sur mesure | Mulhouse, Alsace',
-    seoDescription: 'Une boutique en ligne pensée pour vos produits : paiement par carte et PayPal, livraisons, factures, produits personnalisables. Sur mesure, sur devis.',
+    seoDescription: 'Une boutique en ligne pensée pour vos produits : paiement par carte et PayPal, livraisons, factures, produits personnalisables. Sur mesure, à Mulhouse.',
     linkText: 'La boutique en ligne en détail',
     forWho: [
       'Vous vendez des produits et la plateforme que vous utilisez vous limite.',
@@ -168,10 +145,6 @@ export const services: Service[] = [
       'Fiche Google (Google Business Profile) : horaires, photos, avis',
       'Suivi des positions et des visites, expliqué simplement',
     ],
-    price: 'Sur devis',
-    prices: [
-      { label: 'Amélioration du référencement', value: 'sur devis' },
-    ],
     project: 'la-chance-animation',
     h1: ['Être trouvé', 'sur Google.'],
     seoTitle: 'Référencement naturel (SEO) à Mulhouse | Freelance web',
@@ -193,7 +166,7 @@ export const services: Service[] = [
       },
       {
         q: 'Pouvez-vous améliorer un site que vous n’avez pas créé ?',
-        a: 'Oui. On commence par regarder ensemble ce qui freine votre site, puis je vous propose les améliorations sur devis : textes, titres, vitesse, erreurs techniques, fiche Google.',
+        a: 'Oui. On commence par regarder ensemble ce qui freine votre site, puis je vous propose les améliorations : textes, titres, vitesse, erreurs techniques, fiche Google.',
       },
     ],
   },
@@ -210,13 +183,9 @@ export const services: Service[] = [
       'La gestion de vos publications, si vous le souhaitez',
       'Des conseils concrets, adaptés à votre activité',
     ],
-    price: 'Sur devis',
-    prices: [
-      { label: 'Présence en ligne et réseaux sociaux', value: 'sur devis' },
-    ],
     h1: ['Je m’occupe de', 'toute votre présence en ligne.'],
     seoTitle: 'Gestion des réseaux sociaux et présence en ligne | Mulhouse',
-    seoDescription: 'Réseaux sociaux, fiche Google, site internet : je m’occupe de toute votre présence en ligne et je vous conseille. Freelance à Mulhouse, sur devis.',
+    seoDescription: 'Réseaux sociaux, fiche Google, site internet : je m’occupe de toute votre présence en ligne et je vous conseille. Freelance à Mulhouse.',
     linkText: 'La présence en ligne en détail',
     forWho: [
       'Vous n’avez pas le temps de vous occuper de vos réseaux sociaux.',
@@ -234,7 +203,7 @@ export const services: Service[] = [
       },
       {
         q: 'Combien coûte la gestion de ma présence en ligne ?',
-        a: 'Cela dépend de ce que vous voulez me confier. On en parle au premier rendez-vous, gratuit et sans engagement, puis je vous envoie un devis.',
+        a: 'Cela dépend de ce que vous voulez me confier. On en parle au premier rendez-vous, gratuit et sans engagement, et je vous fais une proposition.',
       },
     ],
   },
@@ -250,14 +219,10 @@ export const services: Service[] = [
       'Transfert du nom de domaine, sans coupure pour vos clients',
       'Fin des abonnements inutiles, hébergement à coût maîtrisé',
     ],
-    price: 'Sur devis',
-    prices: [
-      { label: 'Refonte d’un site Wix, Shopify ou vieillissant', value: 'sur devis' },
-    ],
     project: 'la-chance-animation',
     h1: ['Je refais', 'votre site.'],
     seoTitle: 'Refonte de site internet, quitter Wix ou Shopify | Alsace',
-    seoDescription: 'Site vieillissant, abonnement Wix ou Shopify trop cher ? Je refais votre site sur mesure sans perdre votre place sur Google. Sur devis.',
+    seoDescription: 'Site vieillissant, abonnement Wix ou Shopify trop cher ? Je refais votre site sur mesure sans perdre votre place sur Google, depuis Mulhouse.',
     linkText: 'La refonte en détail',
     forWho: [
       'Votre site a quelques années et ne donne plus une bonne image de votre activité.',
@@ -275,7 +240,7 @@ export const services: Service[] = [
       },
       {
         q: 'Que deviennent mes abonnements Wix ou Shopify ?',
-        a: 'Une fois le nouveau site en ligne et les anciennes adresses redirigées, vous pouvez les résilier. Pour l’hébergement et les mises à jour du nouveau site, je propose un suivi à partir de 27 € HT par mois.',
+        a: 'Une fois le nouveau site en ligne et les anciennes adresses redirigées, vous pouvez les résilier. Ensuite, je reste là pour l’hébergement et les mises à jour du nouveau site.',
       },
     ],
   },
@@ -291,14 +256,10 @@ export const services: Service[] = [
       'Tableaux de bord qui remplacent vos tableurs',
       'Automatisation des tâches répétitives, IA quand elle a du sens',
     ],
-    price: 'Sur devis',
-    prices: [
-      { label: 'Logiciel métier ou outil sur mesure', value: 'sur devis' },
-    ],
     project: 'memoryline',
     h1: ['Je développe', 'votre logiciel métier.'],
     seoTitle: 'Logiciel métier sur mesure à Mulhouse | Freelance web',
-    seoDescription: 'Logiciel métier, espace client, prise de rendez-vous, tableau de bord : un outil sur mesure qui remplace vos tableurs et vos ressaisies. Sur devis, à Mulhouse.',
+    seoDescription: 'Logiciel métier, espace client, prise de rendez-vous, tableau de bord : un outil sur mesure qui remplace vos tableurs et vos ressaisies. Freelance à Mulhouse.',
     linkText: 'Le logiciel métier en détail',
     forWho: [
       'Vous jonglez avec plusieurs fichiers Excel qui ne se parlent pas.',
@@ -316,7 +277,7 @@ export const services: Service[] = [
       },
       {
         q: 'Combien coûte un logiciel sur mesure ?',
-        a: 'Le prix dépend de ce que l’outil doit faire. On fait d’abord le point sur vos outils actuels au premier rendez-vous, gratuit et sans engagement, puis je vous envoie un devis détaillé.',
+        a: 'Le prix dépend de ce que l’outil doit faire. On fait d’abord le point sur vos outils actuels au premier rendez-vous, gratuit et sans engagement, puis je vous fais une proposition détaillée.',
       },
     ],
   },
@@ -325,13 +286,6 @@ export const services: Service[] = [
 export const maintenance = {
   title: 'Et après la mise en ligne ?',
   text: 'Je reste là après la mise en ligne : hébergement, mises à jour, petites modifications. Si quelque chose ne va pas, vous savez qui appeler.',
-  price: 'À partir de 27 € HT par mois.',
-  minPrice: 27,
-  prices: [
-    { label: 'Hébergement et mises à jour', value: '27 € / mois' },
-    { label: 'Avec 1 h de modifications chaque mois', value: '55 € / mois' },
-    { label: 'Petites modifications ponctuelles', value: '35 € / heure' },
-  ] as Price[],
 }
 
 /** Les arguments de la présentation (accueil, sous « Bonjour, moi c’est Alexandra »). */
@@ -364,7 +318,7 @@ export interface Faq { q: string, a: string }
 export const faq: Faq[] = [
   {
     q: 'Combien coûte un site internet ?',
-    a: 'Un site d’une page démarre à 690 € HT et un site vitrine de 5 à 7 pages à 1 390 € HT. Les autres prestations (boutique en ligne, refonte, référencement, réseaux sociaux, logiciel métier) sont sur devis. Chaque projet fait l’objet d’un devis détaillé, établi après notre premier rendez-vous, qui précise le contenu, le délai et le prix.',
+    a: 'Ça dépend vraiment de ce dont vous avez besoin : chaque projet est différent. Je pars de votre budget, et on peut commencer petit puis faire grandir le projet ensuite. On en discute au premier rendez-vous, gratuit et sans engagement, puis je vous envoie une proposition claire avec le contenu, le délai et le prix.',
   },
   {
     q: 'Le paiement peut-il être échelonné ?',
@@ -396,7 +350,7 @@ export const faq: Faq[] = [
   },
   {
     q: 'Que se passe-t-il après la mise en ligne ?',
-    a: 'Je reste votre interlocutrice pour l’hébergement, les mises à jour et les évolutions, à partir de 27 € HT par mois.',
+    a: 'Je reste votre interlocutrice pour l’hébergement, les mises à jour et les évolutions.',
   },
 ]
 

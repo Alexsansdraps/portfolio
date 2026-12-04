@@ -15,7 +15,7 @@ useSeoMeta({
 })
 
 const liens = computed(() => [
-  { to: chemin('/services'), label: tr('Services et tarifs', 'Services and prices') },
+  { to: chemin('/services'), label: 'Services' },
   { to: chemin('/realisations'), label: tr('Réalisations', 'Projects') },
   { to: chemin('/contact'), label: 'Contact' },
 ])

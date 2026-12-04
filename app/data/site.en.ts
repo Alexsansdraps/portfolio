@@ -1,20 +1,17 @@
 /**
  * Version anglaise des contenus de site.ts (/en). Seuls les textes sont ici :
- * icônes, prix plancher, liens vers les réalisations… viennent de la version française.
+ * icônes, liens vers les réalisations… viennent de la version française.
  * Si un texte change en français, penser à le changer ici aussi.
  */
 import {
   services as servicesFr,
   maintenance as maintenanceFr,
   type Faq,
-  type Price,
   type Service,
   type Temoignage,
 } from './site'
 
-export const priceNote = 'Prices exclude VAT. The quote sets the exact price for your project. You can pay in instalments.'
-
-type TextesService = Pick<Service, 'title' | 'short' | 'long' | 'includes' | 'price' | 'prices' | 'h1' | 'seoTitle' | 'seoDescription' | 'linkText' | 'forWho' | 'faq'>
+type TextesService = Pick<Service, 'title' | 'short' | 'long' | 'includes' | 'h1' | 'seoTitle' | 'seoDescription' | 'linkText' | 'forWho' | 'faq'>
 
 const textes: Record<string, TextesService> = {
   'site-vitrine': {
@@ -28,14 +25,9 @@ const textes: Record<string, TextesService> = {
       'Search engine optimisation, so customers in your field find you on Google',
       'Going live, domain name and a professional email address',
     ],
-    price: 'From €690 excl. VAT',
-    prices: [
-      { label: 'One-page website', value: 'from €690' },
-      { label: 'Website with 5 to 7 pages', value: 'from €1,390' },
-    ],
     h1: ['I build', 'your business website.'],
-    seoTitle: 'Business website design in Mulhouse, from €690 excl. VAT',
-    seoDescription: 'A custom website to present your business and receive enquiries: unique design, made for phones, built for Google. From €690 excl. VAT, in Mulhouse, Alsace.',
+    seoTitle: 'Business website design in Mulhouse | Freelance web developer',
+    seoDescription: 'A custom website to present your business and receive enquiries: unique design, made for phones, built for Google. Freelance in Mulhouse, Alsace.',
     linkText: 'The business website in detail',
     forWho: [
       'You don’t have a website yet, or only a Facebook page.',
@@ -45,7 +37,7 @@ const textes: Record<string, TextesService> = {
     faq: [
       {
         q: 'What’s the difference between a one-page website and a 5 to 7 page one?',
-        a: 'A one-page website puts the essentials in one place: what you do, your services, your contact details and a form. It’s often enough to get started, from €690 excl. VAT. With 5 to 7 pages (from €1,390 excl. VAT), each service gets its own page, which gives you a better chance of showing up on Google for each of them.',
+        a: 'A one-page website puts the essentials in one place: what you do, your services, your contact details and a form. It’s often enough to get started. With 5 to 7 pages, each service gets its own page, which gives you a better chance of showing up on Google for each of them. We choose together what suits you.',
       },
       {
         q: 'Do you take care of the domain name and email address?',
@@ -67,13 +59,9 @@ const textes: Record<string, TextesService> = {
       'Order tracking, shipping, invoices and promotions',
       'A simple admin area to manage everything',
     ],
-    price: 'Quote on request',
-    prices: [
-      { label: 'Custom online shop', value: 'quote on request' },
-    ],
     h1: ['I build', 'your online shop.'],
     seoTitle: 'Custom online shop design | Mulhouse, Alsace',
-    seoDescription: 'An online shop designed for your products: card and PayPal payments, shipping, invoices, personalised products. Custom-built, quote on request.',
+    seoDescription: 'An online shop designed for your products: card and PayPal payments, shipping, invoices, personalised products. Custom-built, in Mulhouse.',
     linkText: 'The online shop in detail',
     forWho: [
       'You sell products and the platform you use is holding you back.',
@@ -106,10 +94,6 @@ const textes: Record<string, TextesService> = {
       'Your Google Business Profile: opening hours, photos, reviews',
       'Rankings and visits tracked and explained simply',
     ],
-    price: 'Quote on request',
-    prices: [
-      { label: 'Improving your search ranking', value: 'quote on request' },
-    ],
     h1: ['Get found', 'on Google.'],
     seoTitle: 'SEO in Mulhouse, Alsace | Freelance web developer',
     seoDescription: 'Get found on Google by your customers: well-written titles and text, a fast website, your Google Business Profile and results tracking. Free first meeting, in Mulhouse.',
@@ -130,7 +114,7 @@ const textes: Record<string, TextesService> = {
       },
       {
         q: 'Can you improve a website you didn’t build?',
-        a: 'Yes. We start by looking together at what’s holding your website back, then I suggest improvements on a quote: text, titles, speed, technical errors, Google Business Profile.',
+        a: 'Yes. We start by looking together at what’s holding your website back, then I suggest improvements: text, titles, speed, technical errors, Google Business Profile.',
       },
     ],
   },
@@ -145,13 +129,9 @@ const textes: Record<string, TextesService> = {
       'Managing your posts, if you’d like',
       'Practical advice that fits your business',
     ],
-    price: 'Quote on request',
-    prices: [
-      { label: 'Online presence and social media', value: 'quote on request' },
-    ],
     h1: ['I look after', 'your whole online presence.'],
     seoTitle: 'Social media and online presence management | Mulhouse',
-    seoDescription: 'Social media, Google Business Profile, website: I look after your whole online presence and advise you. Freelance in Mulhouse, Alsace, quote on request.',
+    seoDescription: 'Social media, Google Business Profile, website: I look after your whole online presence and advise you. Freelance in Mulhouse, Alsace.',
     linkText: 'Online presence in detail',
     forWho: [
       'You don’t have time to look after your social media.',
@@ -169,7 +149,7 @@ const textes: Record<string, TextesService> = {
       },
       {
         q: 'How much does managing my online presence cost?',
-        a: 'It depends on what you’d like to hand over to me. We talk about it in the first meeting, which is free with no obligation, then I send you a quote.',
+        a: 'It depends on what you’d like to hand over to me. We talk about it in the first meeting, which is free with no obligation, and I send you a proposal.',
       },
     ],
   },
@@ -183,13 +163,9 @@ const textes: Record<string, TextesService> = {
       'Domain name transfer, with no downtime for your customers',
       'No more unnecessary subscriptions, hosting at a controlled cost',
     ],
-    price: 'Quote on request',
-    prices: [
-      { label: 'Redesign of a Wix, Shopify or dated website', value: 'quote on request' },
-    ],
     h1: ['I rebuild', 'your website.'],
     seoTitle: 'Website redesign, moving away from Wix or Shopify | Alsace',
-    seoDescription: 'Dated website, Wix or Shopify subscription too expensive? I rebuild your website from scratch without losing your place on Google. Quote on request.',
+    seoDescription: 'Dated website, Wix or Shopify subscription too expensive? I rebuild your website from scratch without losing your place on Google, from Mulhouse.',
     linkText: 'The redesign in detail',
     forWho: [
       'Your website is a few years old and no longer gives a good image of your business.',
@@ -207,7 +183,7 @@ const textes: Record<string, TextesService> = {
       },
       {
         q: 'What happens to my Wix or Shopify subscriptions?',
-        a: 'Once the new website is live and the old addresses are redirected, you can cancel them. For hosting and updates of the new website, I offer ongoing care from €27 excl. VAT per month.',
+        a: 'Once the new website is live and the old addresses are redirected, you can cancel them. After that, I’m still there for hosting and updates of the new website.',
       },
     ],
   },
@@ -221,13 +197,9 @@ const textes: Record<string, TextesService> = {
       'Dashboards that replace your spreadsheets',
       'Repetitive tasks automated, with AI where it makes sense',
     ],
-    price: 'Quote on request',
-    prices: [
-      { label: 'Custom business software or tool', value: 'quote on request' },
-    ],
     h1: ['I develop', 'your business software.'],
     seoTitle: 'Custom business software in Mulhouse | Freelance developer',
-    seoDescription: 'Business software, customer area, online booking, dashboard: a custom tool that replaces your spreadsheets and double entry. Quote on request, in Mulhouse.',
+    seoDescription: 'Business software, customer area, online booking, dashboard: a custom tool that replaces your spreadsheets and double entry. Freelance in Mulhouse.',
     linkText: 'Business software in detail',
     forWho: [
       'You juggle several Excel files that don’t talk to each other.',
@@ -245,7 +217,7 @@ const textes: Record<string, TextesService> = {
       },
       {
         q: 'How much does custom software cost?',
-        a: 'The price depends on what the tool needs to do. We first review your current tools in the first meeting, which is free with no obligation, then I send you a detailed quote.',
+        a: 'The price depends on what the tool needs to do. We first review your current tools in the first meeting, which is free with no obligation, then I send you a detailed proposal.',
       },
     ],
   },
@@ -257,12 +229,6 @@ export const maintenance = {
   ...maintenanceFr,
   title: 'And once the website is live?',
   text: 'I’m still there after launch: hosting, updates, small changes. If something goes wrong, you know who to call.',
-  price: 'From €27 excl. VAT per month.',
-  prices: [
-    { label: 'Hosting and updates', value: '€27 / month' },
-    { label: 'With 1 hour of changes every month', value: '€55 / month' },
-    { label: 'Occasional small changes', value: '€35 / hour' },
-  ] as Price[],
 }
 
 export const reasons = [
@@ -288,7 +254,7 @@ export const steps = [
 export const faq: Faq[] = [
   {
     q: 'How much does a website cost?',
-    a: 'A one-page website starts at €690 excl. VAT and a 5 to 7 page business website at €1,390 excl. VAT. Everything else (online shop, redesign, search engine optimisation, social media, business software) is priced on quote. Every project comes with a detailed quote, drawn up after our first meeting, setting out the content, the timeline and the price.',
+    a: 'It really depends on what you need: every project is different. I start from your budget, and we can start small and grow the project later. We talk it over in the first meeting, which is free with no obligation, then I send you a clear proposal with the content, the timeline and the price.',
   },
   {
     q: 'Can I pay in instalments?',
@@ -320,6 +286,6 @@ export const faq: Faq[] = [
   },
   {
     q: 'What happens after the website goes live?',
-    a: 'I remain your contact for hosting, updates and changes, from €27 excl. VAT per month.',
+    a: 'I remain your contact for hosting, updates and changes.',
   },
 ]

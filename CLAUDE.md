@@ -25,15 +25,13 @@ et servies par Cloudflare Workers ; seul `/api/contact` tourne dans le Worker.
     (script en tête de `app.vue`), sauf si le visiteur a choisi FR / EN dans l'en-tête (retenu dans `localStorage.langue`)
     et jamais pour les robots. Pas de redirection de l'anglais vers le français.
   - Chaque page déclare l'autre langue (hreflang) via `usePageSeo()`, qui prend le chemin français. Image de partage anglaise : `public/og/og-en.jpg`.
-  - Anglais naturel et simple, mêmes règles de ton qu'en français ; prix en « €690 excl. VAT ».
+  - Anglais naturel et simple, mêmes règles de ton qu'en français.
 - **Zéro jargon, partout**, y compris sur `/parcours` (13/11/2026 : « pour monsieur tout le monde ») : pas de liste d'outils,
   pas de noms de technologies, pas de Claude ni d'« IA » dans la façon de travailler.
-- **Tarifs** : grille validée par Alexandra (base 280 € HT / jour, après la baisse de 30 % du 12/11/2026, vendue au forfait), dans `app/data/site.ts`
-  (`price` sur les cartes de l'accueil, `prices` sur la page Services via `PriceList`, `minPrice` pour les données structurées,
-  `maintenance.prices`). Prix **hors taxes**, « à partir de » ou « sur devis ». Depuis le 18/11/2026, **seul le site vitrine affiche un prix**
-  (690 € / 1 390 € HT) : boutique en ligne, refonte, référencement, réseaux sociaux et logiciel métier sont « sur devis »
-  (le suivi après mise en ligne garde ses prix, dès 27 € HT / mois). Ne pas inventer de prix hors de cette grille :
-  la reprendre aussi dans la FAQ (« Combien coûte un site internet ? ») si elle change. Jamais de taux journalier affiché.
+- **Aucun prix sur le site depuis le 04/12/2026**, ni « sur devis » répété service par service : le message est
+  « je peux m'occuper de tout, et on en discute ». Chaque projet est différent : premier rendez-vous gratuit, puis une
+  proposition avec le contenu, le délai et le prix. Pas de prix non plus dans les balises title / description ni dans les
+  données structurées. Une seule mention « votre idée n'est pas dans la liste ? Parlez-m'en » par page, pas un bloc par service.
 - **Plus d'audit gratuit** (retiré le 13/11/2026, `/audit-gratuit` redirige en 301 vers `/contact`). À la place : un
   **premier rendez-vous d'une heure, gratuit et sans engagement** (situation, besoins ; dire « gratuit et sans engagement », pas « offert »), réservé sur Google Agenda (`business.booking`).
   Les boutons « Parlons de votre projet » ouvrent cette page de réservation ; le formulaire reste sur `/contact`.
@@ -64,7 +62,7 @@ et servies par Cloudflare Workers ; seul `/api/contact` tourne dans le Worker.
 - Chaque page appelle `usePageSeo()` (title ≈ 60 car., description ≈ 155, canonical, Open Graph) — `app/composables/usePageSeo.ts`.
 - Requêtes visées : « création site internet Mulhouse », « freelance web Mulhouse » (accueil : title),
   puis une page par service `/services/{id}` (`pages/services/[id].vue`, textes dans `site.ts` : `h1`, `seoTitle`,
-  `seoDescription`, `linkText`, `forWho`, `faq`). `/services` reste la page récapitulative avec les tarifs.
+  `seoDescription`, `linkText`, `forWho`, `faq`). `/services` reste la page récapitulative de tous les services.
   Les liens vers un service pointent vers sa page dédiée (accueil, pied de page, réalisations), plus vers `#ancre`.
 - **Les textes visibles restent des phrases normales** (12/11/2026, elle trouvait les textes SEO « trop machine ») :
   les mots-clés vont dans `seoTitle` / `seoDescription` (balises title et description) et dans le H1 de l'accueil,

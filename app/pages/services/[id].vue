@@ -38,20 +38,6 @@ useJsonLd([
       { '@type': 'City', 'name': 'Mulhouse' },
       { '@type': 'AdministrativeArea', 'name': 'Alsace' },
     ],
-    ...(s.minPrice === undefined
-      ? {}
-      : {
-          offers: {
-            '@type': 'Offer',
-            'url': absoluteUrl(chemin(path)),
-            'priceSpecification': {
-              '@type': 'PriceSpecification',
-              'minPrice': s.minPrice,
-              'priceCurrency': 'EUR',
-              'valueAddedTaxIncluded': false,
-            },
-          },
-        }),
   },
 ])
 
@@ -73,7 +59,6 @@ const canaux = tr(
         <div>
           <h1 class="sv-h1 rise d1">{{ s.h1[0] }} <em>{{ s.h1[1] }}</em></h1>
           <p class="lead sv-lead rise d2">{{ s.long }}</p>
-          <p class="sv-price rise d2"><strong>{{ s.price }}</strong>{{ tr(', paiement possible en plusieurs fois.', ', payment in instalments possible.') }}</p>
           <div class="sv-ctas rise d3">
             <a :href="business.booking" class="btn" target="_blank" rel="noopener">{{ tr('Parlons de votre projet', 'Let’s talk about your project') }} <span class="arr" aria-hidden="true">↗</span></a>
           </div>
@@ -94,18 +79,12 @@ const canaux = tr(
       </div>
     </section>
 
-    <section class="sv-offer" :aria-label="tr('Ce qui est compris et tarifs', 'What’s included and prices')">
-      <div class="wrap sv-grid">
-        <div data-reveal>
-          <h2 class="sv-k">{{ tr('Ce qui est compris', 'What’s included') }}</h2>
-          <ul class="sv-list">
-            <li v-for="it in s.includes" :key="it">{{ it }}</li>
-          </ul>
-        </div>
-        <div data-reveal>
-          <h2 class="sv-k">{{ tr('Tarifs', 'Prices') }}</h2>
-          <PriceList :prices="s.prices" :note="c.priceNote" />
-        </div>
+    <section class="sv-offer" :aria-label="tr('Ce qui est compris', 'What’s included')">
+      <div class="wrap" data-reveal>
+        <h2 class="sv-k">{{ tr('Ce qui est compris', 'What’s included') }}</h2>
+        <ul class="sv-list">
+          <li v-for="it in s.includes" :key="it">{{ it }}</li>
+        </ul>
       </div>
     </section>
 
@@ -173,15 +152,13 @@ const canaux = tr(
 .pres-l { list-style: none; margin-top: 14px; }
 .pres-l li { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 11px 0; border-top: 1px solid var(--color-line); font-weight: 600; font-size: clamp(15px, 1.4vw, 17px); }
 .pres-l span { padding: 4px 10px; border-radius: 999px; background: var(--color-blush); color: var(--color-wine); font-size: 13px; font-weight: 650; }
-.sv-price { margin-top: 20px; font-size: 18px; color: var(--color-graphite); }
-.sv-price strong { color: var(--color-ink); font-weight: 720; }
 .sv-ctas { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 12px; }
 
 
 .sv-offer { padding-block: clamp(56px, 8vw, 104px); background: var(--color-sand); border-top: 1px solid var(--color-line); }
-.sv-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 96px); align-items: start; }
 .sv-k { font-size: 14.5px; font-weight: 650; color: var(--color-mute); }
-.sv-list { list-style: none; margin-top: 16px; display: flex; flex-direction: column; }
+/* la liste prend toute la largeur : deux colonnes sur grand écran */
+.sv-list { list-style: none; margin-top: 16px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(32px, 6vw, 96px); }
 .sv-list li {
   position: relative; padding: 13px 0 13px 32px; border-bottom: 1px solid var(--color-line);
   font-size: 16.5px; line-height: 1.5;
@@ -191,7 +168,6 @@ const canaux = tr(
   display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%;
   background: var(--color-wine); color: #fff; font-size: 11px; font-weight: 700;
 }
-.sv-offer .pl { margin-top: 16px; }
 
 .sv-who { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 2vw, 24px); }
 .sv-who li {
@@ -221,7 +197,7 @@ const canaux = tr(
   .pres { position: relative; left: auto; top: auto; width: auto; margin: 0 6% 0 2%; }
 }
 @media (max-width: 900px) {
-  .sv-grid { grid-template-columns: 1fr; }
+  .sv-list { grid-template-columns: 1fr; }
   .sv-who { grid-template-columns: 1fr; }
 }
 </style>

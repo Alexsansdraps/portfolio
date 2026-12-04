@@ -36,19 +36,6 @@ if(u.pathname!==location.pathname)location.replace(u.pathname+location.search+lo
   ],
 })
 
-/* Prix plancher HT d'une offre (grille de site.ts). */
-const fromPrice = (min?: number, unitText?: string) => min === undefined
-  ? {}
-  : {
-      priceSpecification: {
-        '@type': unitText ? 'UnitPriceSpecification' : 'PriceSpecification',
-        'minPrice': min,
-        'priceCurrency': 'EUR',
-        'valueAddedTaxIncluded': false,
-        ...(unitText ? { unitText } : {}),
-      },
-    }
-
 /* Données structurées globales : l'activité freelance (entreprise locale), Alexandra, le site — dans la langue de la page. */
 useJsonLd({
   '@context': 'https://schema.org',
@@ -111,7 +98,6 @@ useJsonLd({
           },
           ...c.value.services.map(s => ({
             '@type': 'Offer',
-            ...fromPrice(s.minPrice),
             'itemOffered': {
               '@type': 'Service',
               'name': s.title,
@@ -121,7 +107,6 @@ useJsonLd({
           })),
           {
             '@type': 'Offer',
-            ...fromPrice(c.value.maintenance.minPrice, tr('mois', 'month')),
             'itemOffered': {
               '@type': 'Service',
               'name': tr('Suivi et maintenance de site', 'Website care and maintenance'),

@@ -5,10 +5,10 @@ const { tr, chemin, en } = useLangue()
 const c = useContenu()
 
 usePageSeo({
-  title: tr('Services et tarifs : création de site et SEO à Mulhouse', 'Services and prices: websites and SEO in Mulhouse, Alsace'),
+  title: tr('Services : site internet, SEO et réseaux sociaux à Mulhouse', 'Services: websites, SEO and social media in Mulhouse, Alsace'),
   description: tr(
-    'Site vitrine dès 690 € HT, boutique en ligne, référencement (SEO), refonte Wix ou Shopify, logiciel métier : services et tarifs, en freelance à Mulhouse.',
-    'Business website from €690 excl. VAT, online shop, SEO, Wix or Shopify redesign, custom software: services and prices of a freelance web developer in Mulhouse.',
+    'Site vitrine, boutique en ligne, référencement (SEO), réseaux sociaux, refonte Wix ou Shopify, logiciel métier : tout ce que je fais, en freelance à Mulhouse.',
+    'Business websites, online shops, SEO, social media, Wix or Shopify redesigns, custom software: everything I do as a freelance web developer in Mulhouse.',
   ),
   path: '/services',
 })
@@ -40,12 +40,12 @@ const list = computed(() => c.value.services.map(s => ({
 <template>
   <main>
     <section class="s-hero wrap">
-      <h1 v-if="!en" class="s-h1 rise d1">Ce que je propose, <em>et combien ça coûte.</em></h1>
-      <h1 v-else class="s-h1 rise d1">What I offer, <em>and what it costs.</em></h1>
+      <h1 v-if="!en" class="s-h1 rise d1">Je peux m’occuper <em>de tout.</em></h1>
+      <h1 v-else class="s-h1 rise d1">I can take care <em>of everything.</em></h1>
       <p class="lead rise d2">
         {{ tr(
-          'Sites vitrines, boutiques en ligne, référencement, refontes et logiciels métier sur mesure. Pour chaque service, vous trouverez ce qui est compris, les prix et la façon dont on travaille. Les prix sont hors taxes, le devis fixe le prix exact, et vous pouvez payer en plusieurs fois.',
-          'Business websites, online shops, search engine optimisation, redesigns and custom business software. For each service, you’ll find what’s included, the prices and how we work together. Prices exclude VAT, the quote sets the exact price, and you can pay in instalments.',
+          'Un site, une boutique en ligne, votre référencement, vos réseaux sociaux, une refonte, un logiciel pour votre métier : vous me confiez tout, ou seulement ce qui vous manque. Et si votre idée n’est pas dans la liste, parlez-m’en quand même.',
+          'A website, an online shop, your search rankings, your social media, a redesign, software for your business: you can hand it all over to me, or just the part you’re missing. And if your idea isn’t on the list, tell me about it anyway.',
         ) }}
       </p>
       <nav class="s-toc rise d3" aria-label="Services">
@@ -58,8 +58,8 @@ const list = computed(() => c.value.services.map(s => ({
     <section class="wrap s-rdv" :aria-label="tr('Premier rendez-vous gratuit', 'Free first meeting')">
       <div class="s-rdv-in" data-reveal>
         <div>
-          <p class="s-rdv-t">{{ tr('Un premier rendez-vous d’une heure, gratuit et sans engagement.', 'A first one-hour meeting, free with no obligation.') }}</p>
-          <p class="s-rdv-p">{{ tr('On discute de votre situation et de vos besoins, en visio ou en vrai.', 'We talk about where you are and what you need, by video call or in person.') }}</p>
+          <p class="s-rdv-t">{{ tr('Chaque projet est différent, alors on commence par en discuter.', 'Every project is different, so we start by talking it through.') }}</p>
+          <p class="s-rdv-p">{{ tr('Je pars de votre budget : on peut commencer petit et faire grandir le projet ensuite. Le premier rendez-vous dure une heure, il est gratuit et sans engagement, en visio ou en vrai.', 'I start from your budget: we can start small and grow the project later. The first meeting lasts one hour and is free with no obligation, by video call or in person.') }}</p>
         </div>
         <a :href="business.booking" class="btn" target="_blank" rel="noopener">{{ tr('Réserver mon rendez-vous', 'Book my meeting') }} <span class="arr" aria-hidden="true">↗</span></a>
       </div>
@@ -71,7 +71,6 @@ const list = computed(() => c.value.services.map(s => ({
           <span class="s-num">{{ String(i + 1).padStart(2, '0') }}</span>
           <h2 :id="`${s.ancre}-t`" class="h2"><NuxtLink :to="chemin(`/services/${s.id}`)" class="s-h2-link">{{ s.title }}</NuxtLink></h2>
           <p class="lead">{{ s.long }}</p>
-          <PriceList :prices="s.prices" />
           <div class="s-actions">
             <a :href="business.booking" class="btn" target="_blank" rel="noopener">{{ tr('Parlons de votre projet', 'Let’s talk about your project') }} <span class="arr" aria-hidden="true">↗</span></a>
             <NuxtLink :to="chemin(`/services/${s.id}`)" class="link">{{ s.linkText }} →</NuxtLink>
@@ -95,11 +94,8 @@ const list = computed(() => c.value.services.map(s => ({
     </section>
 
     <section id="maintenance" class="wrap s-maint" data-reveal>
-      <div>
-        <h2 class="h2">{{ c.maintenance.title }}</h2>
-        <p class="lead">{{ c.maintenance.text }}</p>
-      </div>
-      <PriceList :prices="c.maintenance.prices" />
+      <h2 class="h2">{{ c.maintenance.title }}</h2>
+      <p class="lead">{{ c.maintenance.text }}</p>
     </section>
 
     <section class="section wrap" aria-labelledby="m-title">
@@ -179,11 +175,9 @@ const list = computed(() => c.value.services.map(s => ({
 .s-maint {
   margin-top: clamp(48px, 7vw, 88px);
   padding: clamp(28px, 4vw, 48px); border-radius: 24px; background: var(--color-blush);
-  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 5vw, 72px); align-items: center;
 }
 .s-maint .lead { margin-top: 12px; color: var(--color-ink); }
-.s-maint .pl { margin-top: 0; }
 .faq-sec { padding-bottom: clamp(24px, 4vw, 48px); }
 
-@media (max-width: 900px) { .s-grid, .s-maint { grid-template-columns: 1fr; } }
+@media (max-width: 900px) { .s-grid { grid-template-columns: 1fr; } }
 </style>
