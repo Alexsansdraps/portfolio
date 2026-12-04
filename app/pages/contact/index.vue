@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { business } from '~/data/site'
-import portrait from '~/assets/img/portrait.webp'
+import portrait from '~/assets/img/portrait.webp?portrait'
 
 const { tr, en } = useLangue()
 
@@ -55,7 +55,7 @@ const ensuite = computed(() => tr(
       </div>
       <HeroVisual class="rise d2">
         <figure class="c-pic">
-          <img :src="portrait" width="720" height="900" alt="" fetchpriority="high">
+          <img :srcset="portrait.srcset" sizes="(min-width: 1024px) 280px, (min-width: 768px) 310px, 48vw" :src="portrait.src" width="720" height="900" alt="" fetchpriority="high">
         </figure>
         <p class="c-badge">{{ tr('Réponse sous 24 h', 'Reply within 24 hours') }}</p>
       </HeroVisual>

@@ -1,15 +1,18 @@
-import lachanceDesktop from '~/assets/img/realisations/lachance-desktop.webp'
-import lachanceMobile from '~/assets/img/realisations/lachance-mobile.webp'
-import lachanceFormules from '~/assets/img/realisations/lachance-formules.webp'
-import memorylineDesktop from '~/assets/img/realisations/memoryline-desktop.webp'
-import memorylineMobile from '~/assets/img/realisations/memoryline-mobile.webp'
-import memorylineCatalogue from '~/assets/img/realisations/memoryline-catalogue.webp'
-import lachanceproductionDesktop from '~/assets/img/realisations/lachanceproduction-desktop.webp'
-import lachanceproductionMobile from '~/assets/img/realisations/lachanceproduction-mobile.webp'
-import lachanceproductionIris from '~/assets/img/realisations/lachanceproduction-iris.webp'
+import lachanceDesktop from '~/assets/img/realisations/lachance-desktop.webp?capture'
+import lachanceMobile from '~/assets/img/realisations/lachance-mobile.webp?telephone'
+import lachanceFormules from '~/assets/img/realisations/lachance-formules.webp?capture'
+import memorylineDesktop from '~/assets/img/realisations/memoryline-desktop.webp?capture'
+import memorylineMobile from '~/assets/img/realisations/memoryline-mobile.webp?telephone'
+import memorylineCatalogue from '~/assets/img/realisations/memoryline-catalogue.webp?capture'
+import lachanceproductionDesktop from '~/assets/img/realisations/lachanceproduction-desktop.webp?capture'
+import lachanceproductionMobile from '~/assets/img/realisations/lachanceproduction-mobile.webp?telephone'
+import lachanceproductionIris from '~/assets/img/realisations/lachanceproduction-iris.webp?capture'
 
-/** theme : couleur de la barre d'état du téléphone (captures mobiles), selon le haut du site */
-export interface Shot { src: string, alt: string, w: number, h: number, theme?: 'light' | 'dark' }
+/**
+ * src, w, h : la plus grande taille ; srcset : toutes les tailles, fabriquées au build (imports ?capture / ?telephone,
+ * voir nuxt.config.ts) ; theme : couleur de la barre d'état du téléphone (captures mobiles), selon le haut du site
+ */
+export interface Shot { src: string, srcset?: string, alt: string, w: number, h: number, theme?: 'light' | 'dark' }
 
 export interface Project {
   slug: string
@@ -75,9 +78,9 @@ export const projects: Project[] = [
     ],
     // pas de chiffres clés (12/11/2026 : ça faisait « cahier des charges »)
     figures: [],
-    cover: { src: lachanceDesktop, alt: 'Page d’accueil du site La Chance Animation : « Le casino s’invite à votre soirée », photo d’une table de blackjack', w: 1440, h: 900 },
-    mobile: { src: lachanceMobile, alt: 'Le site La Chance Animation sur téléphone', w: 600, h: 1200, theme: 'dark' },
-    extra: { src: lachanceFormules, alt: 'Page Formules et tarifs du site La Chance Animation', w: 1440, h: 900 },
+    cover: { ...lachanceDesktop, alt: 'Page d’accueil du site La Chance Animation : « Le casino s’invite à votre soirée », photo d’une table de blackjack' },
+    mobile: { ...lachanceMobile, alt: 'Le site La Chance Animation sur téléphone', theme: 'dark' },
+    extra: { ...lachanceFormules, alt: 'Page Formules et tarifs du site La Chance Animation' },
     tint: '#1a1210',
   },
   {
@@ -111,9 +114,9 @@ export const projects: Project[] = [
     ],
     // pas de chiffres clés (13/11/2026)
     figures: [],
-    cover: { src: memorylineDesktop, alt: 'Configurateur d’affiche MemoryLine : aperçu de l’affiche « Mulhouse, Tour du Bollwerk » et choix des textes', w: 1440, h: 900 },
-    mobile: { src: memorylineMobile, alt: 'Le configurateur MemoryLine sur téléphone', w: 600, h: 1200, theme: 'light' },
-    extra: { src: memorylineCatalogue, alt: 'Catalogue MemoryLine : affiches illustrées de Riquewihr', w: 1440, h: 900 },
+    cover: { ...memorylineDesktop, alt: 'Configurateur d’affiche MemoryLine : aperçu de l’affiche « Mulhouse, Tour du Bollwerk » et choix des textes' },
+    mobile: { ...memorylineMobile, alt: 'Le configurateur MemoryLine sur téléphone', theme: 'light' },
+    extra: { ...memorylineCatalogue, alt: 'Catalogue MemoryLine : affiches illustrées de Riquewihr' },
     tint: '#1d3a8a',
   },
   {
@@ -146,9 +149,9 @@ export const projects: Project[] = [
     ],
     // pas de chiffres clés pour ce projet (à sa demande, 12/11/2026 : ça faisait « cahier des charges »)
     figures: [],
-    cover: { src: lachanceproductionDesktop, alt: 'Page d’accueil du site La Chance Production : « Votre grand jour en photos & vidéos », sur une photo de mariage en plein air', w: 1440, h: 900 },
-    mobile: { src: lachanceproductionMobile, alt: 'Le site La Chance Production sur téléphone', w: 600, h: 1200, theme: 'light' },
-    extra: { src: lachanceproductionIris, alt: 'Page Photo d’iris du site La Chance Production : « Transformez une partie de vous en œuvre d’art »', w: 1440, h: 900 },
+    cover: { ...lachanceproductionDesktop, alt: 'Page d’accueil du site La Chance Production : « Votre grand jour en photos & vidéos », sur une photo de mariage en plein air' },
+    mobile: { ...lachanceproductionMobile, alt: 'Le site La Chance Production sur téléphone', theme: 'light' },
+    extra: { ...lachanceproductionIris, alt: 'Page Photo d’iris du site La Chance Production : « Transformez une partie de vous en œuvre d’art »' },
     tint: '#278274',
   },
 ]

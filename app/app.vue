@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { business, zone } from '~/data/site'
-import portrait from '~/assets/img/portrait.webp'
+import portrait from '~/assets/img/portrait.webp?portrait'
 
 const { public: { siteUrl } } = useRuntimeConfig()
 const { langue, tr, chemin } = useLangue()
@@ -128,7 +128,7 @@ useJsonLd({
         'Web developer since 2019, freelancing in Mulhouse, France: websites, online shops and search engine optimisation.',
       ),
       'knowsAbout': [tr('Développement web', 'Web development'), tr('Référencement naturel (SEO)', 'Search engine optimisation (SEO)'), 'E-commerce', 'UI/UX', 'Vue.js', 'Nuxt', 'TypeScript', 'Symfony', 'PostgreSQL'],
-      'image': `${siteUrl}${portrait}`,
+      'image': `${siteUrl}${portrait.src}`,
       'url': absoluteUrl(chemin('/parcours')),
       'worksFor': { '@id': `${siteUrl}/#agence` },
       'homeLocation': { '@type': 'City', 'name': business.city },

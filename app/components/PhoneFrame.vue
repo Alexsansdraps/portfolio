@@ -4,9 +4,12 @@
  * barre d'état et barre d'accueil. Tout est dimensionné en cqw : le rendu reste juste
  * quelle que soit la taille du téléphone (vignette de 90 px comme visuel de 240 px).
  * theme : couleur de la barre d'état, assortie au haut du site affiché.
+ * srcset : toutes les tailles de la capture (imports ?telephone) ; sizes : largeur d'affichage de l'écran du téléphone,
+ * pour que le navigateur prenne la plus petite qui suffit (par défaut : téléphones des cartes et des en-têtes).
  */
-withDefaults(defineProps<{ src: string, alt: string, w: number, h: number, theme?: 'light' | 'dark' }>(), {
+withDefaults(defineProps<{ src: string, srcset?: string, sizes?: string, alt: string, w: number, h: number, theme?: 'light' | 'dark' }>(), {
   theme: 'light',
+  sizes: '(min-width: 1024px) 140px, (min-width: 768px) 170px, 26vw',
 })
 </script>
 
@@ -27,7 +30,7 @@ withDefaults(defineProps<{ src: string, alt: string, w: number, h: number, theme
             <svg viewBox="0 0 26 12"><rect x=".5" y=".5" width="22" height="11" rx="3" fill="none" stroke="currentColor" stroke-opacity=".45" /><rect x="2" y="2" width="16" height="8" rx="1.8" /><rect x="23.5" y="4" width="1.8" height="4" rx=".9" fill-opacity=".45" /></svg>
           </span>
         </div>
-        <img :src="src" :alt="alt" :width="w" :height="h" loading="lazy" decoding="async">
+        <img :srcset="srcset" :sizes="srcset ? sizes : undefined" :src="src" :alt="alt" :width="w" :height="h" loading="lazy" decoding="async">
         <span class="home-bar" aria-hidden="true" />
       </div>
     </div>

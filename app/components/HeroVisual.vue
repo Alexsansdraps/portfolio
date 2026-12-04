@@ -14,7 +14,7 @@ defineProps<{ cover?: Shot, url?: string, mobile?: Shot }>()
     <div class="hv-bg" />
     <slot>
       <div v-if="cover" class="hv-shot" data-depth="0.08">
-        <BrowserFrame v-bind="cover" :url="url" eager />
+        <BrowserFrame v-bind="cover" :url="url" eager sizes="(min-width: 1024px) 440px, 78vw" />
       </div>
       <div v-if="mobile" class="hv-phone" data-depth="0.18">
         <PhoneFrame v-bind="mobile" />

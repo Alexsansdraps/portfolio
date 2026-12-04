@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { business } from '~/data/site'
-import portrait from '~/assets/img/portrait.webp'
+import portrait from '~/assets/img/portrait.webp?portrait'
 
 const { tr, chemin, en } = useLangue()
 const c = useContenu()
@@ -65,10 +65,10 @@ const formules = computed(() => [
 
       <div class="hero-visual rise d2" aria-hidden="true">
         <div class="hv hv-back" data-depth="0.06">
-          <BrowserFrame v-bind="memoryline.extra" :url="memoryline.domain" eager />
+          <BrowserFrame v-bind="memoryline.extra" :url="memoryline.domain" eager sizes="(min-width: 1024px) 410px, 70vw" />
         </div>
         <div class="hv hv-front" data-depth="0.14">
-          <BrowserFrame v-bind="lachance.cover" :url="lachance.domain" eager />
+          <BrowserFrame v-bind="lachance.cover" :url="lachance.domain" eager sizes="(min-width: 1024px) 410px, 70vw" />
         </div>
         <div class="hv hv-phone" data-depth="0.24">
           <PhoneFrame v-bind="memoryline.mobile" />
@@ -111,7 +111,7 @@ const formules = computed(() => [
     <!-- À PROPOS -->
     <section class="section wrap about" aria-labelledby="about-title">
       <div class="about-pic" data-reveal>
-        <img :src="portrait" width="720" height="900" :alt="tr('Portrait d’Alexandra Porhansl, développeuse web freelance', 'Portrait of Alexandra Porhansl, freelance web developer')" loading="lazy" decoding="async">
+        <img :srcset="portrait.srcset" sizes="(min-width: 768px) 430px, 88vw" :src="portrait.src" width="720" height="900" :alt="tr('Portrait d’Alexandra Porhansl, développeuse web freelance', 'Portrait of Alexandra Porhansl, freelance web developer')" loading="lazy" decoding="async">
       </div>
       <div class="about-txt" data-reveal>
         <h2 v-if="!en" id="about-title" class="h2">Bonjour, <em>moi c’est Alexandra.</em></h2>

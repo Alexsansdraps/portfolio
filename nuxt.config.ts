@@ -1,4 +1,16 @@
 import tailwindcss from '@tailwindcss/vite'
+import { imagetools } from 'vite-imagetools'
+
+/**
+ * Images en plusieurs tailles, fabriquées au build : le navigateur charge la plus petite qui suffit à la taille
+ * d'affichage (srcset + sizes) au lieu de l'original. Import : '~/assets/img/….webp?capture' → { src, w, h, srcset }
+ * (src, w, h : la plus grande taille). Types dans app/imagetools.d.ts.
+ */
+const variantes: Record<string, string> = {
+  capture: '480;720;960;1200;1440', // captures ordinateur, 1440 × 900
+  telephone: '200;300;400;600', // captures téléphone, 600 × 1200
+  portrait: '360;540;720', // portrait, 720 × 900
+}
 
 /**
  * URL canonique du site — UNE seule source de vérité
@@ -26,7 +38,15 @@ export default defineNuxtConfig({
   css: ['~/assets/css/main.css'],
 
   vite: {
-    plugins: [tailwindcss()],
+    plugins: [
+      tailwindcss(),
+      imagetools({
+        defaultDirectives: (url) => {
+          const type = Object.keys(variantes).find(k => url.searchParams.has(k))
+          return type ? new URLSearchParams({ w: variantes[type]!, as: 'img' }) : new URLSearchParams()
+        },
+      }),
+    ],
   },
 
   site: {

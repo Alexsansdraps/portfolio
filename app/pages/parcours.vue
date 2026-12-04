@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import portrait from '~/assets/img/portrait.webp'
+import portrait from '~/assets/img/portrait.webp?portrait'
 
 const { tr, chemin, en } = useLangue()
 const c = useContenu()
@@ -66,7 +66,7 @@ const facons = computed(() => [
         </p>
       </div>
       <div class="p-hero-pic rise d2">
-        <img :src="portrait" width="720" height="900" :alt="tr('Portrait d’Alexandra Porhansl', 'Portrait of Alexandra Porhansl')" fetchpriority="high">
+        <img :srcset="portrait.srcset" sizes="320px" :src="portrait.src" width="720" height="900" :alt="tr('Portrait d’Alexandra Porhansl', 'Portrait of Alexandra Porhansl')" fetchpriority="high">
       </div>
     </section>
 

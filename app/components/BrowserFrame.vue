@@ -1,15 +1,20 @@
 <script setup lang="ts">
 /** Capture d'écran présentée dans une fenêtre de navigateur stylisée. */
-defineProps<{
+withDefaults(defineProps<{
   src: string
+  /** toutes les tailles de la capture (imports ?capture) : le navigateur prend la plus petite qui suffit */
+  srcset?: string
   alt: string
   w: number
   h: number
   /** adresse affichée dans la barre */
   url?: string
   eager?: boolean
+  /** largeur d'affichage de la capture selon l'écran, pour choisir dans srcset (par défaut : cartes de réalisations) */
   sizes?: string
-}>()
+}>(), {
+  sizes: '(min-width: 1024px) 600px, 90vw',
+})
 </script>
 
 <template>
@@ -19,6 +24,7 @@ defineProps<{
       <span v-if="url" class="bf-url">{{ url }}</span>
     </div>
     <img
+      :srcset="srcset" :sizes="srcset ? sizes : undefined"
       :src="src" :alt="alt" :width="w" :height="h"
       :loading="eager ? 'eager' : 'lazy'" :fetchpriority="eager ? 'high' : undefined"
       decoding="async"

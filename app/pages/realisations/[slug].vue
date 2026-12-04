@@ -63,7 +63,7 @@ useJsonLd([
     </section>
 
     <div class="wrap cs-shot rise d3">
-      <BrowserFrame v-bind="p.cover" :url="p.domain" eager />
+      <BrowserFrame v-bind="p.cover" :url="p.domain" eager sizes="(min-width: 1280px) 1140px, 90vw" />
     </div>
 
     <section class="wrap cs-grid section">
@@ -98,10 +98,10 @@ useJsonLd([
 
     <section class="section wrap cs-gallery" :aria-label="tr('Aperçus', 'Screenshots')">
       <div class="g-wide" data-reveal>
-        <BrowserFrame v-bind="p.extra" :url="p.domain" />
+        <BrowserFrame v-bind="p.extra" :url="p.domain" sizes="(min-width: 1024px) 820px, 90vw" />
       </div>
       <div class="g-phone" data-reveal>
-        <PhoneFrame v-bind="p.mobile" />
+        <PhoneFrame v-bind="p.mobile" sizes="250px" />
       </div>
     </section>
 
@@ -110,7 +110,7 @@ useJsonLd([
         {{ others.length > 1 ? tr('Les autres réalisations', 'Other projects') : tr('Une autre réalisation', 'Another project') }}
       </h2>
       <NuxtLink v-for="o in others" :key="o.slug" :to="chemin(`/realisations/${o.slug}`)" class="next">
-        <img :src="o.cover.src" alt="" width="1440" height="900" loading="lazy" decoding="async">
+        <img :srcset="o.cover.srcset" sizes="140px" :src="o.cover.src" alt="" width="1440" height="900" loading="lazy" decoding="async">
         <span>
           <small>{{ o.kind }}</small>
           <strong>{{ o.name }}</strong>
