@@ -62,7 +62,9 @@ et servies par Cloudflare Workers ; seul `/api/contact` tourne dans le Worker.
 - Chaque page appelle `usePageSeo()` (title ≈ 60 car., description ≈ 155, canonical, Open Graph) — `app/composables/usePageSeo.ts`.
 - Requêtes visées : « création site internet Mulhouse », « freelance web Mulhouse » (accueil : title),
   puis une page par service `/services/{id}` (`pages/services/[id].vue`, textes dans `site.ts` : `h1`, `seoTitle`,
-  `seoDescription`, `linkText`, `forWho`, `faq`). `/services` reste la page récapitulative de tous les services.
+  `seoDescription`, `linkText`, `forWho`, `faq`). `/services` est une page récapitulative courte (04/12/2026, elle la trouvait redondante) : les services rangés en
+  familles (votre site, être visible en ligne, vos outils de travail, le suivi), une ligne chacun vers sa page, un seul
+  appel à l'action en bas. Le détail (ce qui est compris, exemples, FAQ, méthode) reste sur les pages de service, sans le répéter ici.
   Les liens vers un service pointent vers sa page dédiée (accueil, pied de page, réalisations), plus vers `#ancre`.
 - **Les textes visibles restent des phrases normales** (12/11/2026, elle trouvait les textes SEO « trop machine ») :
   les mots-clés vont dans `seoTitle` / `seoDescription` (balises title et description) et dans le H1 de l'accueil,
